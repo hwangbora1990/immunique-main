@@ -22,10 +22,19 @@ window.addEventListener("scroll", () => {
     header.classList.remove("on");
   }
 });
+const videos = document.querySelectorAll(".video-box video");
 
-const languageBtn = document.querySelector(".btn-language");
-const language = document.querySelector(".language");
+videos.forEach((video) => {
+  video.addEventListener("mouseenter", () => {
+    video.play();
+  });
 
-languageBtn.addEventListener("click", () => {
-  language.classList.toggle("on");
+  video.addEventListener("mouseleave", () => {
+    video.pause();
+    // video.currentTime = 0;
+  });
+
+  video.addEventListener("loadeddata", () => {
+    video.pause();
+  });
 });
