@@ -1,16 +1,19 @@
 @import "vars";
 
 body {
-  font-family: "Pretendard", sans-serif;
+  font-family: "PT Serif", "Pretendard", sans-serif;
   min-height: 3000px;
 }
 .container {
-  max-width: 1600px;
+  max-width: 1500px;
   margin: auto;
+  &.wide {
+    max-width: 1700px;
+  }
 }
 .heading02 {
   font-size: 64px;
-  font-family: "PT Serif";
+  // font-family: "PT Serif";
   line-height: 1.2;
 }
 .btn {
@@ -83,6 +86,7 @@ body {
   }
 
   .gnb {
+    font-family: "Pretendard";
     color: #fff;
     font-size: 20px;
     font-weight: 500; //100<400<900
@@ -209,7 +213,7 @@ body {
     object-fit: cover;
   }
   .txt-box {
-    font-family: "PT Serif";
+    // font-family: "PT Serif";
     position: absolute;
     color: #fff;
     top: 50%;
@@ -222,7 +226,7 @@ body {
   }
 }
 .section01 {
-  padding: 150px 0;
+  padding: 100px 0;
   background-color: #f1f1f1;
   .desc {
     font-size: 24px;
@@ -230,7 +234,8 @@ body {
   }
 }
 .section02 {
-  padding: 150px 0;
+  padding: 100px 0;
+  background-color: #f1f1f1;
   .item-box {
     display: flex;
     padding: 50px 0;
@@ -271,5 +276,179 @@ body {
         overflow: hidden;
       }
     }
+  }
+}
+.section03 {
+  position: relative;
+  padding: 100px 0 400px;
+  background-color: #f1f1f1;
+  .container {
+    position: relative;
+  }
+  .slider {
+    li {
+      height: 700px;
+      border-radius: 15px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      &.visual01 {
+        background-image: url(../images/main/pipeline_slide_1.png);
+      }
+      &.visual02 {
+        background-image: url(../images/main/pipeline_slide_2.png);
+      }
+    }
+  }
+  .info-box {
+    position: absolute;
+    color: #fff;
+    width: 100%;
+    padding: 0 100px;
+    // background-color: aquamarine;
+    top: 50%;
+    z-index: 1;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .txt-box {
+      // font-family: "Pretendard";
+      // font-size: 25px;
+      color: #000;
+      border-radius: 15px;
+      padding: 50px;
+      background-color: rgba(255, 255, 255, 0.6);
+      .heading03 {
+        font-family: "Pretendard";
+        font-size: 26px;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+      .desc {
+        font-family: "Pretendard";
+        color: $gray-700;
+        font-size: 23px;
+        margin-bottom: 20px;
+      }
+    }
+  }
+  .rolling-txt {
+    display: flex;
+    position: absolute;
+    bottom: 80px;
+    width: max-content;
+    font-size: clamp(48px, 10vw, 170px);
+    font-weight: 500;
+    color: rgba(160, 160, 160, 0.6);
+    // 자식넓이만큼 넓이를 가져가기
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    animation: marquee 80s linear infinite;
+    div {
+      flex-shrink: 0;
+      padding-right: 60px;
+      white-space: nowrap;
+    }
+  }
+}
+.section04 {
+  padding: 100px 0;
+  background-color: #e0e0e0;
+  font-family: "pretendard";
+
+  .title-box {
+    text-align: center;
+    margin-bottom: 90px;
+    // margin-bottom: 60px;
+    .sub-title {
+      font-size: 24px;
+
+      color: $main-color;
+      font-family: "PT Serif";
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-size: 35px;
+      font-weight: 500;
+    }
+  }
+
+  .pr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    li {
+      background-color: #fff;
+      border-radius: 15px;
+
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 80px;
+        padding: 0 25px;
+      }
+
+      .date {
+        width: 128px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #555;
+      }
+
+      .category {
+        width: 55px;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: center;
+        padding: 4px 1px;
+        border-radius: 6px;
+
+        &.notice {
+          color: #842b36;
+          background-color: #f1e5e7;
+        }
+
+        &.news {
+          color: #542071;
+          background-color: #eee6f2;
+        }
+      }
+
+      .subject {
+        flex: 1;
+        font-size: 23px;
+        font-weight: 500;
+        padding-left: 12px;
+      }
+
+      .arrow-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background-color: $main-color;
+        color: #fff;
+        border-radius: 10px;
+        font-size: 26px;
+        transition: transform 0.3s ease;
+        line-height: 1;
+        padding: 0;
+
+        &:hover {
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }

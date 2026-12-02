@@ -1,16 +1,18 @@
 body {
-  font-family: "Pretendard", sans-serif;
+  font-family: "PT Serif", "Pretendard", sans-serif;
   min-height: 3000px;
 }
 
 .container {
-  max-width: 1600px;
+  max-width: 1500px;
   margin: auto;
+}
+.container.wide {
+  max-width: 1700px;
 }
 
 .heading02 {
   font-size: 64px;
-  font-family: "PT Serif";
   line-height: 1.2;
 }
 
@@ -75,6 +77,7 @@ body {
   background-color: #ccc;
 }
 .header .gnb {
+  font-family: "Pretendard";
   color: #fff;
   font-size: 20px;
   font-weight: 500;
@@ -176,7 +179,6 @@ body {
      object-fit: cover;
 }
 .main-visual .txt-box {
-  font-family: "PT Serif";
   position: absolute;
   color: #fff;
   top: 50%;
@@ -189,7 +191,7 @@ body {
 }
 
 .section01 {
-  padding: 150px 0;
+  padding: 100px 0;
   background-color: #f1f1f1;
 }
 .section01 .desc {
@@ -198,7 +200,8 @@ body {
 }
 
 .section02 {
-  padding: 150px 0;
+  padding: 100px 0;
+  background-color: #f1f1f1;
 }
 .section02 .item-box {
   display: flex;
@@ -240,4 +243,163 @@ body {
   width: 100%;
   border-radius: 20px;
   overflow: hidden;
+}
+
+.section03 {
+  position: relative;
+  padding: 100px 0 400px;
+  background-color: #f1f1f1;
+}
+.section03 .container {
+  position: relative;
+}
+.section03 .slider li {
+  height: 700px;
+  border-radius: 15px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.section03 .slider li.visual01 {
+  background-image: url(../images/main/pipeline_slide_1.png);
+}
+.section03 .slider li.visual02 {
+  background-image: url(../images/main/pipeline_slide_2.png);
+}
+.section03 .info-box {
+  position: absolute;
+  color: #fff;
+  width: 100%;
+  padding: 0 100px;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.section03 .info-box .txt-box {
+  color: #000;
+  border-radius: 15px;
+  padding: 50px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+.section03 .info-box .txt-box .heading03 {
+  font-family: "Pretendard";
+  font-size: 26px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.section03 .info-box .txt-box .desc {
+  font-family: "Pretendard";
+  color: #4d4d4d;
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+.section03 .rolling-txt {
+  display: flex;
+  position: absolute;
+  bottom: 80px;
+  width: -moz-max-content;
+  width: max-content;
+  font-size: clamp(48px, 10vw, 170px);
+  font-weight: 500;
+  color: rgba(160, 160, 160, 0.6);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  animation: marquee 80s linear infinite;
+}
+.section03 .rolling-txt div {
+  flex-shrink: 0;
+  padding-right: 60px;
+  white-space: nowrap;
+}
+
+.section04 {
+  padding: 100px 0;
+  background-color: #e0e0e0;
+  font-family: "pretendard";
+}
+.section04 .title-box {
+  text-align: center;
+  margin-bottom: 90px;
+}
+.section04 .title-box .sub-title {
+  font-size: 24px;
+  color: #490e67;
+  font-family: "PT Serif";
+  margin-bottom: 30px;
+}
+.section04 .title-box h2 {
+  font-size: 35px;
+  font-weight: 500;
+}
+.section04 .pr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.section04 .pr-list li {
+  background-color: #fff;
+  border-radius: 15px;
+}
+.section04 .pr-list li a {
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  padding: 0 25px;
+}
+.section04 .pr-list li .date {
+  width: 128px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+}
+.section04 .pr-list li .category {
+  width: 55px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px 1px;
+  border-radius: 6px;
+}
+.section04 .pr-list li .category.notice {
+  color: #842b36;
+  background-color: #f1e5e7;
+}
+.section04 .pr-list li .category.news {
+  color: #542071;
+  background-color: #eee6f2;
+}
+.section04 .pr-list li .subject {
+  flex: 1;
+  font-size: 23px;
+  font-weight: 500;
+  padding-left: 12px;
+}
+.section04 .pr-list li .arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #490e67;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 26px;
+  transition: transform 0.3s ease;
+  line-height: 1;
+  padding: 0;
+}
+.section04 .pr-list li .arrow-btn:hover {
+  transform: scale(1.1);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
