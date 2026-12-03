@@ -279,6 +279,7 @@ body {
   }
 }
 .section03 {
+  overflow: hidden;
   position: relative;
   padding: 100px 0 400px;
   background-color: #f1f1f1;
@@ -286,6 +287,9 @@ body {
     position: relative;
   }
   .slider {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
     li {
       height: 700px;
       border-radius: 15px;
@@ -301,6 +305,18 @@ body {
         background-image: url(../images/main/pipeline_slide_2.png);
       }
     }
+    &::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.25);
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 1;
+      border-radius: 15px;
+    }
   }
   .info-box {
     position: absolute;
@@ -314,13 +330,51 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    z-index: 2;
+    .title-slider {
+      overflow: hidden;
+      .swiper-wrapper {
+        align-items: center;
+      }
+    }
+
     .txt-box {
+      width: 560px;
       // font-family: "Pretendard";
       // font-size: 25px;
+      // overflow: hidden;
       color: #000;
       border-radius: 15px;
       padding: 50px;
       background-color: rgba(255, 255, 255, 0.6);
+      position: relative;
+      &::after {
+        content: "";
+        display: block;
+        width: 400px;
+        height: 1px;
+        background-color: #ccc;
+        position: absolute;
+        top: 50%;
+        left: -500px;
+      }
+      .navigation {
+        position: absolute;
+        right: 50px;
+        bottom: 50px;
+        z-index: 2;
+      }
+      .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        height: 300px;
+        .btn {
+          align-self: start;
+          margin-top: auto;
+          // position: absolute;
+          // bottom: 0;
+        }
+      }
       .heading03 {
         font-family: "Pretendard";
         font-size: 26px;
@@ -335,15 +389,16 @@ body {
       }
     }
   }
+
   .rolling-txt {
     display: flex;
     position: absolute;
     bottom: 80px;
     width: max-content;
+    // 자식넓이만큼 넓이를 가져가기
     font-size: clamp(48px, 10vw, 170px);
     font-weight: 500;
     color: rgba(160, 160, 160, 0.6);
-    // 자식넓이만큼 넓이를 가져가기
     text-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
     animation: marquee 80s linear infinite;
     div {
@@ -354,91 +409,104 @@ body {
   }
 }
 .section04 {
-  padding: 100px 0;
-  background-color: #e0e0e0;
-  font-family: "pretendard";
-
+  background-color: $gray-100;
+  padding: 150px 0;
+  font-family: "Pretendard";
   .title-box {
     text-align: center;
-    margin-bottom: 90px;
-    // margin-bottom: 60px;
-    .sub-title {
+    margin-bottom: 100px;
+    .heading02 {
       font-size: 24px;
-
       color: $main-color;
-      font-family: "PT Serif";
-      margin-bottom: 30px;
-    }
-    h2 {
-      font-size: 35px;
       font-weight: 500;
+      font-family: "PT Serif";
+    }
+    p {
+      font-size: 40px;
+      font-weight: 500;
+      margin-top: 35px;
     }
   }
 
-  .pr-list {
+  .notice {
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 0 20px;
+
+      li {
+        padding: 20px 20px 20px 30px;
+        background-color: #fff;
+        border-radius: 15px;
+        display: flex;
+        // justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        .stiker {
+          padding: 3px 8px;
+          border-radius: 5px;
+          margin-left: 30px;
+          font-size: 14px;
+          &.notice {
+            background-color: #f0e1e1;
+            color: #670e0e;
+          }
+          &.news {
+            background-color: #ebe1f0;
+            color: #490e67;
+          }
+        }
+        .title {
+          font-size: 24px;
+          font-weight: 600;
+        }
+        .arrow {
+          background-color: $main-color;
+          padding: 10px;
+          // width: 50px;
+          // height: 50px;
+          color: #fff;
+          margin-left: auto;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          // justify-content: center;
+        }
+      }
+    }
+  }
+}
+.section05 {
+  .map {
+    height: 500px;
+  }
+}
+.footer {
+  padding: 100px 0;
+  .container {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    li {
-      background-color: #fff;
-      border-radius: 15px;
-
-      a {
+    justify-content: space-between;
+    .logo {
+      img {
+        width: 168px;
+      }
+    }
+    .company-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .item {
         display: flex;
-        align-items: center;
-        min-height: 80px;
-        padding: 0 25px;
-      }
+        gap: 20px;
 
-      .date {
-        width: 128px;
-        font-size: 15px;
-        font-weight: 500;
-        color: #555;
-      }
-
-      .category {
-        width: 55px;
-        font-size: 13px;
-        font-weight: 600;
-        text-align: center;
-        padding: 4px 1px;
-        border-radius: 6px;
-
-        &.notice {
-          color: #842b36;
-          background-color: #f1e5e7;
-        }
-
-        &.news {
-          color: #542071;
-          background-color: #eee6f2;
-        }
-      }
-
-      .subject {
-        flex: 1;
-        font-size: 23px;
-        font-weight: 500;
-        padding-left: 12px;
-      }
-
-      .arrow-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 40px;
-        background-color: $main-color;
-        color: #fff;
-        border-radius: 10px;
-        font-size: 26px;
-        transition: transform 0.3s ease;
-        line-height: 1;
-        padding: 0;
-
-        &:hover {
-          transform: scale(1.1);
+        dl {
+          display: flex;
+          dt:after {
+            content: ":";
+            display: inline-block;
+            padding: 0 10px;
+          }
         }
       }
     }
